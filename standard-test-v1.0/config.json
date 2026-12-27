@@ -1,0 +1,53 @@
+{
+  "test_version": "1.0",
+  "models": {
+    "main": {
+      "file": "OpenUncensored_Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf",
+      "url": "https://huggingface.co/bartowski/OpenUncensored_Qwen4-35B-A3B-Uncensored-GGUF/resolve/main/OpenUncensored_Qwen4-35B-A3B-Uncensored-Q4_K_M.gguf",
+      "bytes": 37308183424,
+      "sha256": "c848774f675be4e90a964f8734d670389c8bee0acc63ff0620a5265be4551d20"
+    },
+    "mtp": {
+      "file": "mtp-Qwen4-35B-A3B-Q8_0.gguf",
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+      "bytes": 2006806176,
+      "sha256": "26cf4dec3de9cbca3ed3f5a72278b091f86ab90320d4eaffc2b1557b744f7eb2"
+    }
+  },
+  "request": {
+    "temperature": 0,
+    "seed": 1,
+    "cache_prompt": false,
+    "ignore_eos": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "prefill": [
+    {
+      "name": "11k",
+      "lines": 510,
+      "repeats": 2,
+      "gen_tokens": 1
+    },
+    {
+      "name": "43k",
+      "lines": 2040,
+      "repeats": 1,
+      "gen_tokens": 128
+    }
+  ],
+  "decode_tokens": 256,
+  "decode_prompts": {
+    "story": "Write a long, detailed story about a lighthouse keeper who finds a message in a bottle.",
+    "code": "Write a complete Python module that implements an LRU cache with time-to-live expiry, thread safety, type hints, docstrings and a full set of unit tests.",
+    "explain": "Explain in detail how a refrigerator works, covering the compressor, condenser, expansion valve, evaporator and the refrigerant's phase changes.",
+    "list": "List 40 European cities. For each, give the country, the main river if there is one, and one sentence on what it is known for.",
+    "argue": "Write a balanced essay on whether cities should ban private cars from their centres, with arguments for and against and a reasoned conclusion."
+  },
+  "rounds": 5,
+  "cooldown_seconds": 20,
+  "min_free_gib": 30,
+  "solid_ci_percent": 3.0,
+  "crosscheck_percent": 5.0
+}

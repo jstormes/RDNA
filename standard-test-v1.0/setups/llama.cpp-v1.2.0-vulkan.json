@@ -1,0 +1,17 @@
+{
+  "name": "llama.cpp-v1.2.0-vulkan",
+  "baseline": true,
+  "engine": "llama.cpp",
+  "version": "v1.2.0",
+  "backend": "Vulkan",
+  "start": "managed",
+  "repo": "https://github.com/ggml-org/llama.cpp",
+  "commit": "7b923e6",
+  "build": ["cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_VULKAN=ON -DGGML_NATIVE=ON -DLLAMA_CURL=OFF", "cmake --build build -j$(nproc) --target llama-server"],
+  "device_prefix": "Vulkan",
+  "server_flags": ["-ngl", "999", "--fit", "off", "-lm", "mmap", "-lzm", "on", "-ot", "per_layer_token_embd=CPU", "-c", "65536", "-np", "1", "-kvu", "-ctk", "q8_0", "-ctv", "q8_0", "-b", "8192", "-ub", "2048", "-fa", "1", "--cache-ram", "0", "--jinja", "--no-webui"],
+  "arms": {
+    "plain": [],
+    "mtp": ["--spec-type", "draft-mtp", "--spec-draft-n-max", "2", "--spec-draft-type-k", "q8_0", "--spec-draft-type-v", "q8_0"]
+  }
+}

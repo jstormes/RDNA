@@ -1,0 +1,10 @@
+{
+  "name": "r9700",
+  "gpu": "Radeon AI PRO R9700",
+  "gfx_target": "gfx1201",
+  "gpu_type": "dgpu",
+  "cpu": "Ryzen 7 5700X",
+  "machine": "desktop, one card used",
+  "memory": "32 GB GDDR6 on the card, 256-bit",
+  "bandwidth_gbs": 640
+}

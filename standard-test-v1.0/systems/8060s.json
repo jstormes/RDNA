@@ -1,0 +1,10 @@
+{
+  "name": "8060s",
+  "gpu": "Radeon 8060S",
+  "gfx_target": "gfx1151",
+  "gpu_type": "igpu",
+  "cpu": "Ryzen AI Max+ 395",
+  "machine": "Strix Halo",
+  "memory": "128 GB LPDDR5X-8000, 256-bit",
+  "bandwidth_gbs": 256
+}

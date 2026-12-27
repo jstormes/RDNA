@@ -1,0 +1,10 @@
+{
+  "name": "890m",
+  "gpu": "Radeon 890M",
+  "gfx_target": "gfx1150",
+  "gpu_type": "igpu",
+  "cpu": "Ryzen AI 9 HX PRO 370",
+  "machine": "ThinkPad P14s Gen 6",
+  "memory": "2 x 48 GB DDR5-5600, dual-channel",
+  "bandwidth_gbs": 89.6
+}

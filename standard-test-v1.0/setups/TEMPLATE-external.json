@@ -1,0 +1,14 @@
+{
+  "name": "FILL IN: engine-version-backend, e.g. lemonade-VERSION-gufo",
+  "baseline": false,
+  "engine": "FILL IN: e.g. Lemonade",
+  "version": "FILL IN: exact version",
+  "backend": "FILL IN: e.g. Gufo VERSION, ROCm VERSION",
+  "start": "external",
+  "url": "FILL IN: address ending in /v1",
+  "model": "FILL IN: model name the server expects",
+  "model_sha256": "FILL IN: SHA-256 of the model file, or a description if it isn't one file",
+  "how_to_start": ["FILL IN: every command and setting needed to repeat this setup"],
+  "arm": "FILL IN: plain or mtp",
+  "request_extra": {}
+}

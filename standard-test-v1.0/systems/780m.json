@@ -1,0 +1,10 @@
+{
+  "name": "780m",
+  "gpu": "Radeon 780M",
+  "gfx_target": "gfx1103",
+  "gpu_type": "igpu",
+  "cpu": "Ryzen 9 7940HS",
+  "machine": "mini-PC",
+  "memory": "2 x 32 GB DDR5-5600, dual-channel",
+  "bandwidth_gbs": 89.6
+}
