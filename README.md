@@ -42,6 +42,19 @@ isn't a buying option in this guide: it's a standalone demo of the top of our la
 | Faster generation in a small device | 780M or 890M, 64 GB or more LPDDR5X-7500 | ~25 t/s | Estimate |
 | The fastest iGPU | Strix Halo 8060S (40 CU), 64 GB or more 256-bit LPDDR5X | ~53 t/s | Measured |
 
+## Set one up yourself
+
+These guides have copy-and-paste steps for Ubuntu 26.04, for a computer with 64 GB of memory or more. They set up the
+Gufo engine, a Q4 version of Qwen4-35B-A3B and the pi coding agent.
+
+| Your iGPU | Guide |
+|---|---|
+| Radeon 890M, 880M, 8065S, 8060S or 8050S | [Bootstrapping an RDNA 3.5 iGPU](bootstrapping-an-rdna-3.5-igpu.md) |
+| Radeon 780M, 760M or 740M | [Bootstrapping an RDNA 3 iGPU](bootstrapping-an-rdna-3-igpu.md) (uses an unofficial Gufo fork) |
+
+**Neither guide has been tested from start to finish yet.** They use a different engine and Q4 file from the results
+below, so expect different speeds.
+
 ## Results
 
 Measured December 21, 2026, with the same model file and test on every system.
@@ -181,6 +194,8 @@ Each LLM gets its own folder. Inside, we test different software setups on each 
 ```text
 RDNA/
 ├── README.md           This page: the overall answer, using one model throughout
+├── bootstrapping-an-rdna-3.5-igpu.md  Setup guide: Radeon 890M, 8060S and similar
+├── bootstrapping-an-rdna-3-igpu.md    Setup guide: Radeon 780M and similar
 ├── standard-test-v1.0/ The test script, its settings and how to run it
 ├── Qwen4-35B-A3B/      The test model used on this page
 └── <next model>/       Later models, one folder each
