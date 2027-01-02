@@ -308,3 +308,51 @@ pi -p "Read note.txt and tell me the magic word only."
 
 To use it, go to a project folder and run `pi`. It works in this terminal right away. If another terminal says
 `pi: command not found`, log out and back in.
+
+## 8. Add skills to pi (optional)
+
+Skills teach pi how to do particular jobs. This adds four from [jstormes/skills](https://github.com/jstormes/skills):
+
+| Skill | What it does |
+|---|---|
+| `sudo` | Lets pi run administrator commands. You approve changes in a password window on your desktop. |
+| `sudo-skip` | Stops the password window for one command that you choose |
+| `docker-rootless` | Installs Docker without administrator access |
+| `systemd-user-services` | Sets up programs that run in the background |
+
+**Read this first:** the `sudo` skill needs a one-time change to your computer, which this block makes. A list of
+commands that mostly only read information, such as `journalctl` and `lsblk`, will run as administrator **without a
+password**, for any program running under your account. Everything else still asks.
+[More about this](https://github.com/jstormes/skills#read-this-before-installing-sudo).
+
+```bash
+(
+trap 'echo "Stopped. Paste this again to continue."; exit 130' INT
+fail() { echo "NOT FINISHED. Paste this again to continue."; exit 1; }
+export PATH="$HOME/.local/bin:$PATH"
+S=~/.pi/agent/git/github.com/jstormes/skills/plugins/sudo/skills/sudo
+command -v pi >/dev/null || { echo "STOPPED: install pi first."; exit 1; }
+sudo apt-get update && sudo apt-get -o Acquire::Retries=5 install -y git zenity || fail
+for try in 1 2 3 4 5; do
+  echo "Installing the skills (try $try)"
+  pi install git:github.com/jstormes/skills </dev/null && [ -f "$S/SKILL.md" ] && break
+  sleep 15
+done
+[ -f "$S/SKILL.md" ] || fail
+T=$(mktemp) && sed "s/__CLAUDE_USER__/$USER/g" "$S/assets/claude-code.sudoers.template" > "$T" &&
+visudo -c -f "$T" &&
+sudo install -m 0755 -o root -g root "$S/scripts/claude-askpass" /usr/local/bin/claude-askpass &&
+sudo install -m 0440 -o root -g root "$T" /etc/sudoers.d/claude-code; ok=$?
+rm -f "$T"; [ $ok = 0 ] || fail
+echo "THE SKILLS ARE READY"
+)
+```
+
+Close pi if it is open, then start it again and try the line below. It shouldn't ask for a password:
+
+```text
+/skill:sudo show me the last 5 system log errors
+```
+
+The skills were written for Claude Code, so the password window may mention Claude. Run `pi config` to turn off skills
+you don't want. To undo the administrator change, run `sudo rm /etc/sudoers.d/claude-code`.
