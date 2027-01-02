@@ -264,13 +264,19 @@ pi --version || fail
         "supportsUsageInStreaming": true,
         "supportsStrictMode": false,
         "maxTokensField": "max_tokens",
-        "thinkingFormat": "qwen-chat-template"
+        "thinkingFormat": "chat-template",
+        "chatTemplateKwargs": {
+          "enable_thinking": { "$var": "thinking.enabled" },
+          "reasoning_effort": { "$var": "thinking.effort" },
+          "preserve_thinking": true
+        }
       },
       "models": [
         {
           "id": "Qwen4-35B-A3B-UD-Q4_K_XL",
           "name": "Qwen4-35B-A3B-UD-Q4_K_XL (Gufo 780M)",
           "reasoning": true,
+          "thinkingLevelMap": { "minimal": null, "medium": null, "xhigh": "xhigh" },
           "input": [
             "text",
             "image"
@@ -305,6 +311,10 @@ Then check that pi, Gufo and the model work together. The answer should be `hero
 mkdir -p ~/pi-test && cd ~/pi-test && echo 'the magic word is heron' > note.txt
 pi -p "Read note.txt and tell me the magic word only."
 ```
+
+To choose how much the model thinks, type `/thinking` in pi and pick `off`, `low`, `high` (the default) or `xhigh`.
+Less thinking usually gives quicker answers, and more can help with hard problems. Choose before you start a
+conversation: changing it partway makes Gufo read the whole conversation again.
 
 To use it, go to a project folder and run `pi`. It works in this terminal right away. If another terminal says
 `pi: command not found`, log out and back in.
